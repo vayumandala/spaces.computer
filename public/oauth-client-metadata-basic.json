@@ -1,0 +1,21 @@
+{
+  "client_name": "spaces.computer",
+  "client_uri": "https://spaces.computer",
+  "policy_uri": "https://spaces.computer/privacy",
+  "tos_uri": "https://spaces.computer/terms",
+  "redirect_uris": [
+    "https://spaces.computer/auth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "web",
+  "dpop_bound_access_tokens": true,
+  "client_id": "https://spaces.computer/oauth-client-metadata-basic.json",
+  "scope": "atproto"
+}

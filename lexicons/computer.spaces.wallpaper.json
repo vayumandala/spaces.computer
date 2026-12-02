@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.wallpaper",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The picture on your desktop at spaces.computer.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": [
+          "image",
+          "createdAt"
+        ],
+        "properties": {
+          "image": {
+            "type": "blob",
+            "accept": [
+              "image/*"
+            ],
+            "maxSize": 52428800
+          },
+          "fit": {
+            "type": "string",
+            "knownValues": [
+              "cover",
+              "contain",
+              "tile"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

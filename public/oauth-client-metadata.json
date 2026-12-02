@@ -1,0 +1,21 @@
+{
+  "client_name": "spaces.computer",
+  "client_uri": "https://spaces.computer",
+  "policy_uri": "https://spaces.computer/privacy",
+  "tos_uri": "https://spaces.computer/terms",
+  "redirect_uris": [
+    "https://spaces.computer/auth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "web",
+  "dpop_bound_access_tokens": true,
+  "client_id": "https://spaces.computer/oauth-client-metadata.json",
+  "scope": "atproto space:*?authority=*&action=read_self space:*?authority=*&action=read space:*?authority=*&collection=*&action=create&action=update&action=delete space:*?authority=*&action=read_self&manage=create&manage=update&manage=delete blob:*/* repo:computer.spaces.profile rpc?lxm=computer.spaces.syncer.events&lxm=computer.spaces.syncer.invite&lxm=computer.spaces.syncer.inviteHandled&lxm=computer.spaces.syncer.memberRemoved&lxm=computer.spaces.syncer.members&aud=did:web:syncer.spaces.computer%23atproto_space_syncer"
+}

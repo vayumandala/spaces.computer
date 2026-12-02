@@ -1,0 +1,38 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.journal",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "One day's journal entry in your home space at spaces.computer. Private to you. Record key: the day, as YYYY-MM-DD, so there is one entry per day.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["text", "createdAt"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 102400,
+            "description": "The entry."
+          },
+          "format": {
+            "type": "string",
+            "default": "text/plain",
+            "knownValues": ["text/plain", "text/markdown"],
+            "description": "Whether the entry is plain text or Markdown. Plain text if not set."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the entry was started."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was last changed."
+          }
+        }
+      }
+    }
+  }
+}

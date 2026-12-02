@@ -1,0 +1,17 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.calendar",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "calendar",
+      "description": "A calendar shared with chosen people at spaces.computer. The person who made it owns the space and decides who is in it. Everyone in it can add events and answer them, and everyone in it can read everything in it. Each person's events and answers are stored in their own account, so only they can change them. Nothing is encrypted.",
+      "key": "tid",
+      "collections": [
+        "computer.spaces.about",
+        "computer.spaces.event",
+        "computer.spaces.rsvp"
+      ]
+    }
+  }
+}

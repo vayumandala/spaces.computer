@@ -1,0 +1,39 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.circle",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A named group of people you share with, such as Family or Climbing crew, in your home space at spaces.computer. Private to you. Picking a circle when sharing adds everyone in it at once.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["name", "members", "createdAt"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "description": "What the circle is called."
+          },
+          "members": {
+            "type": "array",
+            "maxLength": 500,
+            "items": { "type": "string", "format": "did" },
+            "description": "The people in it."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the circle was made."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was last changed."
+          }
+        }
+      }
+    }
+  }
+}

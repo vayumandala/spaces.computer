@@ -1,0 +1,24 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.profile",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A marker that this account uses spaces.computer. It is the only record the app writes to your public repo.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": [
+          "createdAt"
+        ],
+        "properties": {
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When this account first signed in."
+          }
+        }
+      }
+    }
+  }
+}

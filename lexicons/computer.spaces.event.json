@@ -1,0 +1,86 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.event",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "An event on a calendar at spaces.computer: in your home space, private to you, or in a shared calendar space (computer.spaces.calendar), where everyone in the calendar can read it and only you can change it. Days and times are wall-clock in the time zone the event was written in. Record key: a TID.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "title",
+          "day",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 6000,
+            "maxGraphemes": 2000,
+            "description": "What the event is."
+          },
+          "day": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "The day it is on, or starts on, as YYYY-MM-DD."
+          },
+          "endDay": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "For an event spanning days: the last day, as YYYY-MM-DD. Absent for a single day."
+          },
+          "start": {
+            "type": "string",
+            "maxLength": 5,
+            "description": "When it starts, as HH:MM in 24-hour time. Absent for an all-day event."
+          },
+          "end": {
+            "type": "string",
+            "maxLength": 5,
+            "description": "When it ends, as HH:MM in 24-hour time, on the same day. Absent when there is no set end."
+          },
+          "tz": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "The IANA time zone the day and times were written in, e.g. America/New_York."
+          },
+          "repeat": {
+            "type": "string",
+            "knownValues": [
+              "yearly"
+            ],
+            "description": "How the event comes back. \"yearly\": on the same month and day every year from its day on, for a birthday or an anniversary. Absent for a one-off."
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 9000,
+            "maxGraphemes": 3000,
+            "description": "Where it is."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 60000,
+            "maxGraphemes": 20000,
+            "description": "Anything else about it."
+          },
+          "source": {
+            "type": "string",
+            "format": "uri",
+            "description": "The original note's space-record URI, including its space, writer DID, collection and record key."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the event was added to the calendar."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was last changed."
+          }
+        }
+      }
+    }
+  }
+}

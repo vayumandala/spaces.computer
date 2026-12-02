@@ -1,0 +1,58 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.note",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A note you wrote at spaces.computer. It is plain text in your own account, so any app can read it.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 102400,
+            "description": "The note's title. Without one, apps show the first line instead."
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 102400,
+            "description": "The note itself."
+          },
+          "format": {
+            "type": "string",
+            "default": "text/plain",
+            "knownValues": [
+              "text/plain",
+              "text/markdown"
+            ],
+            "description": "Whether the note is plain text or Markdown. Plain text if not set."
+          },
+          "tags": {
+            "type": "array",
+            "maxLength": 20,
+            "items": {
+              "type": "string",
+              "maxLength": 640,
+              "maxGraphemes": 64
+            },
+            "description": "Words you filed the note under. Written without a leading hash."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the note was last edited."
+          }
+        }
+      }
+    }
+  }
+}

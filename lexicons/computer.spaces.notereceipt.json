@@ -1,0 +1,34 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.notereceipt",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The permanent result of handling one Pebble voice note. Stored in your home space. Key is the lowercase hexadecimal SHA-256 of the full source space-record URI, independent of record edits and parser versions. Keep this receipt when deleting or editing an output to prevent recreating it.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": ["source", "timeZone", "kind", "parserVersion", "createdAt"],
+        "properties": {
+          "source": { "type": "string", "format": "uri", "description": "Full original space-record URI, including source space, writer DID, collection and record key." },
+          "sourceCid": { "type": "string", "format": "cid", "description": "The source record version used for this decision, when known." },
+          "capturedAt": { "type": "string", "format": "datetime", "description": "Valid capture timestamp from the original record, falling back to its TID." },
+          "timeZone": { "type": "string", "maxLength": 100 },
+          "kind": { "type": "string", "knownValues": ["note", "task", "event"] },
+          "reason": { "type": "string", "maxLength": 3000 },
+          "parserVersion": { "type": "integer", "minimum": 1 },
+          "createdAt": { "type": "string", "format": "datetime" },
+          "target": { "type": "ref", "ref": "#target", "description": "The created or previously existing task/event in this account's home space. Absent when kept as a note." }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["collection", "rkey"],
+      "properties": {
+        "collection": { "type": "string", "format": "nsid", "knownValues": ["computer.spaces.task", "computer.spaces.event"] },
+        "rkey": { "type": "string", "format": "record-key" }
+      }
+    }
+  }
+}

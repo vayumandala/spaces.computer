@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/audit.mjs
+      - run: npm run typecheck
+      - run: npm test
+      # The Cloudflare Workers bundle; OpenNext runs the Next build inside it.
+      - run: npm run build:worker
+      - run: npm run build:syncer

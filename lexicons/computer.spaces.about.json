@@ -1,0 +1,33 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.about",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "The name of a shared space at spaces.computer, written by the space's owner in their own repo inside it. A record with this key in anyone else's repo is not the space's name and is not shown as one.",
+      "key": "literal:self",
+      "record": {
+        "type": "object",
+        "required": ["name", "createdAt"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "description": "What the space is called, e.g. Family or Groceries."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the space was made."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the name was last changed."
+          }
+        }
+      }
+    }
+  }
+}

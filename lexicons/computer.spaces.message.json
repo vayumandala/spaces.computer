@@ -1,0 +1,173 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.message",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "One message in a chat at spaces.computer. Stored in the sender's own repo inside the chat space. Shown in the order of createdAt, then the record key. Deleting it removes it for everyone in the chat. Editing rewrites the record in place and sets editedAt.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 10000,
+            "maxGraphemes": 3000,
+            "description": "The message."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was sent."
+          },
+          "editedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the text was last changed. Absent when never edited."
+          },
+          "facets": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "ref",
+              "ref": "#facet"
+            },
+            "description": "Links, mentions and tags in the text, each marked by where it starts and ends."
+          },
+          "replyTo": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The message this one answers: its record URI inside the chat space, at:space/{authority}/computer.spaces.chat/{key}/{writer}/computer.spaces.message/{rkey}."
+          },
+          "attachments": {
+            "type": "array",
+            "maxLength": 10,
+            "items": {
+              "type": "ref",
+              "ref": "#attachment"
+            },
+            "description": "Files sent with the message."
+          }
+        }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "type": "blob",
+          "accept": [
+            "*/*"
+          ],
+          "maxSize": 10485760,
+          "description": "The file, up to 10 MB."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 512,
+          "maxGraphemes": 128,
+          "description": "The filename."
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 5000,
+          "maxGraphemes": 1000,
+          "description": "A description of the file for people who cannot see it."
+        }
+      },
+      "description": "A file sent with a message."
+    },
+    "facet": {
+      "type": "object",
+      "required": [
+        "index",
+        "features"
+      ],
+      "description": "A span of the text and what it is.",
+      "properties": {
+        "index": {
+          "type": "ref",
+          "ref": "#byteSlice"
+        },
+        "features": {
+          "type": "array",
+          "maxLength": 4,
+          "items": {
+            "type": "union",
+            "refs": [
+              "#link",
+              "#mention",
+              "#tag"
+            ]
+          }
+        }
+      }
+    },
+    "byteSlice": {
+      "type": "object",
+      "required": [
+        "byteStart",
+        "byteEnd"
+      ],
+      "description": "Where a span starts and ends, in UTF-8 bytes of the text: start inclusive, end exclusive.",
+      "properties": {
+        "byteStart": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byteEnd": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "uri"
+      ],
+      "description": "The span is a link.",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        }
+      }
+    },
+    "mention": {
+      "type": "object",
+      "required": [
+        "did"
+      ],
+      "description": "The span names an account.",
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did"
+        }
+      }
+    },
+    "tag": {
+      "type": "object",
+      "required": [
+        "tag"
+      ],
+      "description": "The span is a tag, written without its leading hash.",
+      "properties": {
+        "tag": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.conversation",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A chat you are part of, saved in your home space at spaces.computer so the chat shows up when you sign in. The messages are in the chat space. Record key: derived from the chat space's key and its owner, so there is one record per chat.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": [
+          "space",
+          "peer",
+          "createdAt"
+        ],
+        "properties": {
+          "space": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "The chat space: at:space/{authority}/computer.spaces.chat/{key}."
+          },
+          "peer": {
+            "type": "string",
+            "format": "did",
+            "description": "The person this chat was started with. Who is in the chat now is whatever the space says."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When this chat was started or accepted."
+          },
+          "readUpTo": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "The newest message you have seen in this chat, as the rev its writer's host stamped it with. Private to you."
+          }
+        }
+      }
+    }
+  }
+}

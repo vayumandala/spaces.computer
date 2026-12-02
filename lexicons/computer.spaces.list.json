@@ -1,0 +1,17 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.list",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "list",
+      "description": "A to-do list shared with chosen people at spaces.computer: groceries, a trip, a move. The person who made it owns the space and decides who is in it. Everyone in it can add tasks and read every task. Each person's tasks are stored in their own account. Anyone in the list can mark any task done with a check record of their own. Nothing is encrypted.",
+      "key": "tid",
+      "collections": [
+        "computer.spaces.about",
+        "computer.spaces.task",
+        "computer.spaces.check"
+      ]
+    }
+  }
+}

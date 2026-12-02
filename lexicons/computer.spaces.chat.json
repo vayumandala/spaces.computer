@@ -1,0 +1,15 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.chat",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "chat",
+      "description": "A chat at spaces.computer. The person who started it owns the space and decides who is in it. Everyone in it can write, and everyone in it can read everything in it, including messages from before they were added. Each person's messages are stored in their own account. Messages are not encrypted.",
+      "key": "tid",
+      "collections": [
+        "computer.spaces.message"
+      ]
+    }
+  }
+}

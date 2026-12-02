@@ -1,0 +1,68 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.file",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A file at spaces.computer, on your desktop or in a shared folder. In a shared folder it is stored in the account of whoever added it. Holds the file itself, its name, and on the desktop where its icon sits.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "file",
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "file": {
+            "type": "blob",
+            "accept": [
+              "*/*"
+            ],
+            "maxSize": 10485760,
+            "description": "The file."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "maxGraphemes": 128,
+            "description": "The file's name."
+          },
+          "alt": {
+            "type": "string",
+            "maxLength": 2000,
+            "maxGraphemes": 500,
+            "description": "A description of the file for people who cannot see it."
+          },
+          "position": {
+            "type": "ref",
+            "ref": "#position",
+            "description": "Where the icon sits on the desktop. Without this, the desktop chooses a spot."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "description": "Distance in pixels from the left edge of the desktop."
+        },
+        "y": {
+          "type": "integer",
+          "description": "Distance in pixels from the top edge of the desktop."
+        }
+      }
+    }
+  }
+}

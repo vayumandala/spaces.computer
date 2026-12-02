@@ -1,0 +1,689 @@
+@import "tailwindcss";
+
+/*
+ * Desktop styles.
+ *
+ * :root holds the dark palette by default. Light overrides are under
+ * [data-theme="light"] and the system media query. The accent (--c,
+ * --c-soft) is the only user-customizable color.
+ */
+
+:root {
+  /* ---- dark palette ---- */
+  --bg: #05060a;
+  /* Dims a personal wallpaper for legibility. */
+  --wallpaper-scrim: rgba(5, 6, 10, 0.55);
+  --sheet: #0a0b11;
+  --well: #07080d;
+  --ink: #f3f0ea;
+  --ink-2: #dcd8d0;
+  --mut: #aaa397;
+  --faint: #928b7d;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+
+  /* accent */
+  --c: #22d3ee;
+  --c-soft: rgba(34, 211, 238, 0.14);
+  --c-border: rgba(34, 211, 238, 0.38);
+  --on-accent: #04050a;
+
+  /* semantic */
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.12);
+  --red-border: rgba(248, 113, 113, 0.38);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --blue: #60a5fa;
+  --ice: #7dd3fc;
+
+  --hover: rgba(255, 255, 255, 0.03);
+  --panel: rgba(255, 255, 255, 0.017);
+  --scrim: rgba(3, 4, 8, 0.62);
+  --dot: rgba(255, 255, 255, 0.05);
+  --window-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 24px 64px -28px rgba(0, 0, 0, 0.95);
+  --window-shadow-front:
+    inset 0 1px 0 rgba(255, 255, 255, 0.045),
+    0 1px 2px rgba(0, 0, 0, 0.6),
+    0 32px 80px -24px rgba(0, 0, 0, 0.98);
+
+  color-scheme: dark;
+}
+
+/* ---- light palette ---- */
+/* Follows the system when the user has not picked a theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eceef2;
+    /* A lighter scrim than dark mode; 55% white looked like plastic. */
+    --wallpaper-scrim: rgba(236, 238, 242, 0.22);
+    --sheet: #f9fafc;
+    --well: #eff1f4;
+    --ink: #15171c;
+    --ink-2: #363a42;
+    --mut: #646a75;
+    --faint: #6d7380;
+    --line: rgba(16, 20, 30, 0.12);
+    --line-strong: rgba(16, 20, 30, 0.28);
+
+    --c: #0c6d87;
+    --c-soft: rgba(12, 109, 135, 0.1);
+    --c-border: rgba(12, 109, 135, 0.4);
+    --on-accent: #ffffff;
+
+    --green: #047857;
+    --green-soft: rgba(4, 120, 87, 0.1);
+    --red: #b91c1c;
+    --red-soft: rgba(185, 28, 28, 0.08);
+    --red-border: rgba(185, 28, 28, 0.35);
+    --amber: #92400e;
+    --amber-soft: rgba(146, 64, 14, 0.1);
+    --blue: #1d4ed8;
+    --ice: #0e7490;
+
+    --hover: rgba(0, 0, 0, 0.03);
+    --panel: rgba(16, 20, 30, 0.017);
+    --scrim: rgba(12, 16, 26, 0.35);
+    --dot: rgba(16, 20, 30, 0.09);
+    --window-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 1px 2px rgba(10, 14, 24, 0.08),
+      0 24px 64px -28px rgba(10, 14, 24, 0.25);
+    --window-shadow-front:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 1px 2px rgba(10, 14, 24, 0.12),
+      0 32px 80px -24px rgba(10, 14, 24, 0.35);
+
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #eceef2;
+  /* A lighter scrim than dark mode; 55% white looked like plastic. */
+  --wallpaper-scrim: rgba(236, 238, 242, 0.22);
+  --sheet: #f9fafc;
+  --well: #eff1f4;
+  --ink: #15171c;
+  --ink-2: #363a42;
+  --mut: #646a75;
+  --faint: #6d7380;
+  --line: rgba(16, 20, 30, 0.12);
+  --line-strong: rgba(16, 20, 30, 0.28);
+
+  --c: #0c6d87;
+  --c-soft: rgba(12, 109, 135, 0.1);
+  --c-border: rgba(12, 109, 135, 0.4);
+  --on-accent: #ffffff;
+
+  --green: #047857;
+  --green-soft: rgba(4, 120, 87, 0.1);
+  --red: #b91c1c;
+  --red-soft: rgba(185, 28, 28, 0.08);
+  --red-border: rgba(185, 28, 28, 0.35);
+  --amber: #92400e;
+  --amber-soft: rgba(146, 64, 14, 0.1);
+  --blue: #1d4ed8;
+  --ice: #0e7490;
+
+  --hover: rgba(0, 0, 0, 0.03);
+  --panel: rgba(16, 20, 30, 0.017);
+  --scrim: rgba(12, 16, 26, 0.35);
+  --dot: rgba(16, 20, 30, 0.09);
+  --window-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(10, 14, 24, 0.08),
+    0 24px 64px -28px rgba(10, 14, 24, 0.25);
+  --window-shadow-front:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(10, 14, 24, 0.12),
+    0 32px 80px -24px rgba(10, 14, 24, 0.35);
+
+  color-scheme: light;
+}
+
+/* ---- accent presets ----
+   Each preset sets a dark and a light color. The rules below turn the pair
+   into --c, the soft tint and the border for the active palette. Cyan is
+   the default and needs no attribute. Settings sets data-accent on the
+   root, and the script in app/layout.tsx restores it before paint. */
+:root[data-accent="cyan"]   { --c-dark: #22d3ee; --c-light: #0c6d87; }
+:root[data-accent="yellow"] { --c-dark: #f4c430; --c-light: #806400; }
+:root[data-accent="bone"]   { --c-dark: #e8e5dd; --c-light: #6f695d; }
+:root[data-accent="green"]  { --c-dark: #34d399; --c-light: #047857; }
+:root[data-accent="orange"] { --c-dark: #f97316; --c-light: #b53b0b; }
+:root[data-accent="amber"]  { --c-dark: #f59e0b; --c-light: #92400e; }
+
+:root[data-accent] {
+  --c: var(--c-dark, #22d3ee);
+  --c-soft: color-mix(in srgb, var(--c-dark, #22d3ee) 14%, transparent);
+  --c-border: color-mix(in srgb, var(--c-dark, #22d3ee) 38%, transparent);
+  --on-accent: #04050a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])[data-accent] {
+    --c: var(--c-light, #0c6d87);
+    --c-soft: color-mix(in srgb, var(--c-light, #0c6d87) 10%, transparent);
+    --c-border: color-mix(in srgb, var(--c-light, #0c6d87) 40%, transparent);
+    --on-accent: #ffffff;
+  }
+}
+:root[data-theme="light"][data-accent] {
+  --c: var(--c-light, #0c6d87);
+  --c-soft: color-mix(in srgb, var(--c-light, #0c6d87) 10%, transparent);
+  --c-border: color-mix(in srgb, var(--c-light, #0c6d87) 40%, transparent);
+  --on-accent: #ffffff;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-sheet: var(--sheet);
+  --color-well: var(--well);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-mut: var(--mut);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--c);
+  --color-accent-soft: var(--c-soft);
+  --color-on-accent: var(--on-accent);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-blue: var(--blue);
+  --color-ice: var(--ice);
+  --color-hover: var(--hover);
+  --color-panel: var(--panel);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Identifiers wrap instead of clipping. */
+.identifier {
+  font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+@layer components {
+  /* Group label: mono small caps in the accent, with a fading rule. */
+  .os-glabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c);
+  }
+  .os-glabel::after {
+    content: "";
+    display: block;
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--c) 32%, transparent),
+      transparent
+    );
+  }
+
+  /* Inputs are underlined lines without a box. */
+  .os-line-input {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+    padding: 7px 2px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  /* Placeholders are fainter than labels so they don't look like values. */
+  .os-line-input::placeholder {
+    color: color-mix(in srgb, var(--faint) 55%, transparent);
+  }
+  .os-line-input:focus,
+  .os-line-input:focus-visible {
+    outline: none;
+    border-bottom-color: var(--c);
+    box-shadow: 0 1px 0 0 color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  select.os-line-input {
+    cursor: pointer;
+  }
+
+  /* Like .os-line-input without the rule, for fields in a row that already
+     has one. */
+  .os-line-bare {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    color: var(--ink);
+  }
+  .os-line-bare::placeholder {
+    color: color-mix(in srgb, var(--faint) 55%, transparent);
+  }
+  .os-line-bare:focus,
+  .os-line-bare:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Recessed well for textareas, JSON and raw value previews. */
+  .os-well {
+    background: var(--well);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+  .os-well:focus,
+  .os-well:focus-visible,
+  .os-well:focus-within {
+    outline: none;
+    border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+  }
+  textarea.os-well::placeholder {
+    color: color-mix(in srgb, var(--faint) 55%, transparent);
+  }
+
+  /* Buttons are mono small caps. The primary uses an accent tint, not a fill. */
+  .os-btn,
+  .os-btn-quiet,
+  .os-btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .os-btn {
+    color: var(--c);
+    background: var(--c-soft);
+    border-color: var(--c-border);
+  }
+  .os-btn:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+  }
+  .os-btn-quiet {
+    color: var(--mut);
+    background: transparent;
+    border-color: var(--line);
+  }
+  .os-btn-quiet:hover:not(:disabled) {
+    color: var(--ink);
+    background: var(--hover);
+  }
+  .os-btn-danger {
+    color: var(--red);
+    background: var(--red-soft);
+    border-color: var(--red-border);
+  }
+  .os-btn-danger:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--red) 55%, var(--line));
+  }
+  .os-btn:disabled,
+  .os-btn-quiet:disabled,
+  .os-btn-danger:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  /* Icon button. */
+  .os-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    padding: 5px;
+    color: var(--faint);
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .os-icon-btn:hover {
+    color: var(--ink);
+    background: var(--hover);
+  }
+
+  /* Chip: hairline border, mono small caps. */
+  .os-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--mut);
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.6;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  button.os-chip {
+    cursor: pointer;
+  }
+  button.os-chip:hover:not(:disabled) {
+    color: var(--ink);
+  }
+  button.os-chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .os-chip.on {
+    color: var(--c);
+    background: var(--c-soft);
+    border-color: var(--c-border);
+  }
+
+  /* The release stage next to the wordmark. */
+  .os-release-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    border: 1px solid var(--c-border);
+    background: var(--c-soft);
+    color: var(--c);
+    font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    padding: 2px 5px;
+  }
+
+  /* Links use an underline instead of a text color. */
+  .os-link {
+    color: var(--ink-2);
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in srgb, var(--c) 52%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3.5px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  }
+  .os-link:hover {
+    color: var(--ink);
+    text-decoration-color: var(--c);
+  }
+
+  /* Desktop background: faint dot grid. */
+  .os-desktop {
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+
+  /* Default wallpaper mark. Centered on an idle desktop, and moved to the
+     lower-right corner while the sign-in window is open. */
+  .os-default-wall {
+    background-image: url(/wallpaper-default.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: min(52vmin, 470px);
+  }
+  .os-default-wall[data-aside="true"] {
+    background-position: calc(100% - 44px) calc(100% - 36px);
+    background-size: min(26vmin, 230px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .os-default-wall {
+      transition: background-size 0.45s ease, background-position 0.45s ease;
+    }
+  }
+
+  /* Window chrome. */
+  .os-window {
+    display: flex;
+    flex-direction: column;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: var(--window-shadow);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .os-window[data-front="true"] {
+    border-color: var(--line-strong);
+    box-shadow: var(--window-shadow-front);
+  }
+  /* The level line is the top border, so it follows the rounded corners. */
+  .os-window[data-level] {
+    border-top: 3px solid var(--level);
+  }
+  /* App windows get an accent-tinted title bar and border and rounder
+     corners. Explorer windows keep the hairline frame and level line. */
+  .os-window[data-app="true"] {
+    border-color: color-mix(in srgb, var(--c) 30%, var(--line));
+    border-radius: 14px;
+  }
+  .os-window[data-app="true"][data-front="true"] {
+    border-color: color-mix(in srgb, var(--c) 55%, var(--line-strong));
+  }
+  .os-window[data-app="true"] .os-titlebar {
+    background: color-mix(in srgb, var(--c) 7%, var(--sheet));
+    border-bottom-color: color-mix(in srgb, var(--c) 22%, var(--line));
+  }
+  .os-window[data-app="true"][data-front="true"] .os-titlebar {
+    background: color-mix(in srgb, var(--c) 11%, var(--sheet));
+  }
+  .os-titlebar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+  }
+  .os-titlebar:active {
+    cursor: grabbing;
+  }
+  .os-wbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    color: var(--faint);
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .os-wbtn:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* Display face for names and the wordmark. */
+  .os-display {
+    font-family: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Dropdown menu (menu bar). */
+  .os-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    margin-top: 2px;
+    padding: 4px;
+    background: var(--sheet);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.35);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+  }
+  .os-menu-item {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    white-space: nowrap;
+  }
+  /* Menu rows hover with the accent tint. --hover (3%) is too faint here. */
+  .os-menu-item:hover:not(:disabled),
+  .os-menu-item:focus-visible:not(:disabled) {
+    background: var(--c-soft);
+    color: var(--ink);
+    outline: none;
+  }
+  .os-menu-item:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .os-menu-sep {
+    height: 1px;
+    background: var(--line);
+    margin: 4px 6px;
+  }
+
+  /* Context menu: same anatomy as .os-menu, positioned by the pointer. */
+  .os-ctx {
+    position: fixed;
+    min-width: 200px;
+    max-width: min(320px, calc(100vw - 16px));
+    padding: 5px;
+    background: var(--sheet);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    box-shadow: var(--window-shadow);
+    display: flex;
+    flex-direction: column;
+    z-index: 95;
+  }
+}
+
+/* Maximized: fill the desktop. */
+.os-window-max {
+  left: 8px !important;
+  top: 8px !important;
+  right: 8px !important;
+  bottom: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+}
+/* Where the dock is shown, a maximized window stops above it. */
+@media (min-width: 768px) {
+  .os-window-max {
+    bottom: 92px !important;
+  }
+}
+
+/* Small screens: every window fills the desktop (full-screen sheet). */
+@media (max-width: 767px) {
+  .os-window-abs {
+    left: 8px !important;
+    top: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+  }
+  /* Safari zooms in on tap for fields under 16px, which shifts the desktop
+     and breaks the keyboard fit. The hidden span that auto-growing fields
+     measure with must match. */
+  input,
+  textarea,
+  select,
+  .os-field-measure {
+    font-size: 16px !important;
+  }
+}
+
+/* Accent focus ring. */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--c) 70%, transparent);
+  outline-offset: 2px;
+}
+.os-line-input:focus-visible,
+.os-line-bare:focus-visible,
+.os-plain-input:focus-visible,
+textarea.os-well:focus-visible {
+  /* Writing fields show focus with the caret. A ring on a full-bleed
+     field would be clipped by its window. */
+  outline: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--c) 28%, transparent);
+}
+
+/* Boot splash progress sweep. */
+@keyframes os-boot {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+.os-bootbar {
+  animation: os-boot 0.9s ease-in-out infinite;
+}
+
+/* Turn off motion for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

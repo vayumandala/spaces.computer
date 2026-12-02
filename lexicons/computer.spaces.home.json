@@ -1,0 +1,29 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.home",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "home",
+      "description": "Your computer at spaces.computer. One space per account, private to you, holding your wallpaper, your notes, your journal, your tasks, your calendar, your bookmarks, the files on your desktop, your contacts and circles, the list of chats and shared spaces you are in, invites waiting for you, your chat preferences, and the settings and receipts for automatic handling of voice notes.",
+      "key": "literal:self",
+      "collections": [
+        "computer.spaces.wallpaper",
+        "computer.spaces.note",
+        "computer.spaces.file",
+        "computer.spaces.contact",
+        "computer.spaces.conversation",
+        "computer.spaces.task",
+        "computer.spaces.journal",
+        "computer.spaces.event",
+        "computer.spaces.bookmark",
+        "computer.spaces.preferences",
+        "computer.spaces.mount",
+        "computer.spaces.invitation",
+        "computer.spaces.circle",
+        "computer.spaces.noteautomation",
+        "computer.spaces.notereceipt"
+      ]
+    }
+  }
+}

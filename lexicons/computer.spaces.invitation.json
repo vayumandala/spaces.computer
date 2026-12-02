@@ -1,0 +1,36 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.invitation",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "An invite to someone else's space, saved in your home space at spaces.computer when it arrived, until you accept or ignore it. Your own desktop writes it. Opening it asks the space's host whether you are a member. Record key: derived from the space's key and its owner, so there is one record per space.",
+      "key": "any",
+      "record": {
+        "type": "object",
+        "required": [
+          "space",
+          "from",
+          "receivedAt"
+        ],
+        "properties": {
+          "space": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "The space you were invited to: at:space/{owner}/{type}/{key}."
+          },
+          "from": {
+            "type": "string",
+            "format": "did",
+            "description": "Who sent it: always the space's owner."
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the invite reached you."
+          }
+        }
+      }
+    }
+  }
+}

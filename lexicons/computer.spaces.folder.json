@@ -1,0 +1,16 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.folder",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "folder",
+      "description": "A folder shared with chosen people at spaces.computer. The person who made it owns the space and decides who is in it. Everyone in it can add files, and everyone in it can read everything in it. Each person's files are stored in their own account, so only they can change or delete them. Nothing is encrypted.",
+      "key": "tid",
+      "collections": [
+        "computer.spaces.about",
+        "computer.spaces.file"
+      ]
+    }
+  }
+}

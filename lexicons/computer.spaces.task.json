@@ -1,0 +1,64 @@
+{
+  "lexicon": 1,
+  "id": "computer.spaces.task",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A to-do at spaces.computer: in your home space, private to you, or in a shared list space (computer.spaces.list), where everyone in the list can read it and only you can change it.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "text",
+          "createdAt"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 500,
+            "description": "The task."
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 20000,
+            "maxGraphemes": 5000,
+            "description": "Anything more about it."
+          },
+          "due": {
+            "type": "string",
+            "maxLength": 10,
+            "description": "The day it is due, as YYYY-MM-DD. No time."
+          },
+          "source": {
+            "type": "string",
+            "format": "uri",
+            "description": "The original note's space-record URI, including its space, writer DID, collection and record key."
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "description": "1 is the most urgent, 4 the least. Absent means 4."
+          },
+          "project": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "description": "The list it belongs to, by name. Absent means the inbox."
+          },
+          "done": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was completed. Absent means it is still open."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was added."
+          }
+        }
+      }
+    }
+  }
+}
